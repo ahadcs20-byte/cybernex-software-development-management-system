@@ -124,23 +124,6 @@ The diagram shows the messages exchanged by the four participants and the approv
 The portfolio materials for this entry are the SDM coursework write-up, Scrum Gantt chart, and sequence diagram. They do not provide application source code, automated test results, a deployed URL, or evidence of a running CSDMS system. This entry is therefore accurately described as a **systems-development planning and design case study**, not a completed software product.
 
 The workflow is a design model. Before implementation, details such as input validation, authorisation rules, request-status handling, notification failure handling, and audit requirements would need to be specified and tested.
-
-## CV-ready description
-
-**CyberNex Software Development Management System (CSDMS) — SDM Planning & Design Coursework**
-
-- Contributed Scrum methodology and Agile-principle analysis for a proposed CSDMS, planned as a five-month project across ten two-week sprints.
-- Produced a UML sequence diagram for the project-request approval workflow, modelling Client, CSDMS, Project Manager, and Notification Service interactions with approval and rejection paths.
-
-Keep the project labelled as **planning and design coursework** unless you later add verified implementation evidence.
-
-## Interview preparation
-
-Be ready to explain:
-
-1. Why Scrum was selected for this project and how the ten-sprint schedule supports incremental delivery.
-2. The difference between the Product Backlog, Sprint Backlog, and Increment.
-3. How a Sprint Review differs from a Sprint Retrospective.
 4. Why a sequence diagram is useful for the request-and-approval workflow.
 5. What the UML `alt` fragment represents and what happens in each branch.
 6. Why the rejected path does not create a project record in the documented design.
