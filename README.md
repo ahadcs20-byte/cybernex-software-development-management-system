@@ -164,16 +164,6 @@ The workflow is a design model. Before implementation, these would still need to
 - [ ] Add an audit log of every approval decision
 - [ ] Write automated tests for the approve and reject paths and for role permissions
 
-## 9. Questions this project prepares me to answer
-
-1. What is Scrum, and why was it chosen for CSDMS?
-2. Who are the Scrum roles, and what are the backlog and increment?
-3. What do self-organising teams and continuous improvement mean in practice?
-4. Why is a sequence diagram useful for the request-and-approval workflow?
-5. What does the UML `alt` fragment represent, and what happens in each branch?
-6. Why does the rejected path not create a project record?
-7. Which deliverables were my individual work, and which belong to the wider team?
-
 ---
 
 CSDMS is university coursework in systems analysis, Scrum planning and UML design.
