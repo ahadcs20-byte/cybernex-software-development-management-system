@@ -1,46 +1,61 @@
 # CyberNex Software Development Management System (CSDMS)
 
-> **Portfolio category:** Systems analysis, SDM planning and UML design  
-> **Project context:** University team coursework for a proposed software development management system  
-> **Methodology:** Scrum  
-> **Planned schedule:** Five months, ten two-week sprints  
-> **My documented contributions:** Scrum methodology, two Agile principles, and the Project Request & Approval sequence diagram
+**A Scrum-planned system design for managing client projects, vendors, payments and reporting, with the Project Request & Approval workflow modelled in UML.**
 
-## Project overview
+CSDMS is a university team project for a fictional company, CyberNex Solutions, which manages client projects and vendor coordination through fragmented manual processes. The proposed system brings those workflows into one platform. This repository presents the **planning and design work**: the development methodology, the sprint plan and a UML model of the core approval workflow.
 
-CyberNex Solutions is presented in the coursework as a software development company that needs a more organised way to manage client projects and vendor coordination. The proposed CyberNex Software Development Management System (CSDMS) is intended to reduce fragmented, manual processes by bringing key project-management workflows into one system.
+> **Scope note:** This is a systems analysis and design case study. No CSDMS application was built or deployed, and no source code is included.
 
-The documented functional scope includes:
+## Highlights
 
-- Client management and project requests/approval.
-- Login, role-based access control (RBAC), and project status tracking.
-- Vendor registration, verification, and management.
-- Team assignment and meeting/scheduling.
-- Payment and vendor-fee management, including payment audit trails.
-- Notifications, client feedback, reporting, and an administrative KPI dashboard.
+| Enterprise concept | Where it appears in this project |
+|---|---|
+| **Approval workflow** | Client request, Project Manager review, approve or reject outcome |
+| **Role-based access control (RBAC)** | Role-based access planned in Sprint 2 and applied to client, PM and admin actions |
+| **Status tracking** | Approved requests become project records with the status *In Progress* |
+| **Event-driven notifications** | A separate Notification Service informs the PM and the client |
+| **Audit trails** | Planned for payment and vendor-fee management |
+| **Incremental delivery** | Ten two-week Scrum sprints, with reviews and retrospectives |
 
-This repository presents the **planning and design work** for the proposed system. It is not a claim that a complete CSDMS application was implemented or deployed.
+## 1. Problem
 
-## Development approach: Scrum
+CyberNex manages client projects, vendors, teams and payments using disconnected, manual processes. This leads to lost requests, unclear project status, slow approvals and no single view of vendor payments or performance.
 
-The coursework selects Scrum because the system contains several distinct functional areas that can be planned, reviewed, and refined incrementally. Foundational features such as login and RBAC can be addressed before more involved areas such as vendor workflows, payment management, and reporting.
+CSDMS proposes one system that covers the full project lifecycle, from a client's first request to reporting.
 
-The documented Scrum roles are:
+## 2. Proposed system scope
 
-- **Product Owner:** prioritises the work according to business value.
-- **Scrum Master:** helps the team follow the process and removes obstacles.
-- **Development Team:** carries out the development work.
+| Area | Functions |
+|---|---|
+| Clients and projects | Client management, project requests and approval, project status tracking |
+| Security | Login and role-based access control |
+| Vendors | Registration, verification and management |
+| Teams | Team assignment, meetings and scheduling |
+| Finance | Payments, vendor fees and payment audit trails |
+| Communication | Notifications and client feedback |
+| Management | Reporting and an administrative KPI dashboard |
 
-The coursework also discusses the Product Backlog, Sprint Backlog, and Increment, and applies sprint planning, execution, review, and retrospective activities to the project.
+## 3. Development approach: Scrum
+
+Scrum fits because CSDMS has several distinct functional areas that can be built, reviewed and refined one at a time. Foundations such as login and RBAC come first, and more complex areas such as vendor workflows, payments and reporting come after.
+
+| Scrum element | Role in this project |
+|---|---|
+| **Product Owner** | Prioritizes the backlog by business value |
+| **Scrum Master** | Keeps the team following the process and removes obstacles |
+| **Development Team** | Builds and delivers the increments |
+| **Product Backlog** | The full prioritized list of CSDMS features |
+| **Sprint Backlog** | The features selected for the current sprint |
+| **Increment** | The working result at the end of each sprint |
+
+Each sprint includes planning, execution, a review with stakeholders, and a retrospective.
 
 ### Five-month, ten-sprint plan
-
-The Gantt chart organises the proposed work into ten two-week sprints:
 
 | Sprint | Planned focus |
 |---|---|
 | 1 | Setup and Product Backlog |
-| 2 | Client project requests, login, and RBAC |
+| 2 | Client project requests, login and RBAC |
 | 3 | Vendor registration and verification |
 | 4 | Team assignment and scheduling |
 | 5 | Payment and vendor-fee management |
@@ -50,81 +65,115 @@ The Gantt chart organises the proposed work into ten two-week sprints:
 | 9 | User acceptance testing (UAT) and bug fixes |
 | 10 | Final prototype polish and deployment preparation |
 
-The plan uses stakeholder reviews and retrospectives to identify process or workflow changes during the project rather than leaving all feedback until the end.
+Reviews and retrospectives let the team find workflow gaps early instead of waiting until the end of the project.
 
-## Workflow modelled: Project Request & Approval
+![CyberNex CSDMS Scrum Gantt chart showing ten two-week sprints over five months](assets/csdms_scrum_gantt.png)
 
-The sequence diagram models the interaction between four participants:
+## 4. Workflow modelled: Project Request & Approval
 
-1. **Client** — logs in and submits a project request with its details.
-2. **CSDMS system** — receives the request and coordinates the workflow.
-3. **Project Manager (PM)** — reviews the request and decides whether to approve or reject it.
-4. **Notification Service** — delivers the relevant notifications.
+This is the core business process of the system. A client asks for a project, a Project Manager decides, and the system records the result and tells everyone.
 
-The flow is:
+**Participants**
 
-1. The client logs in and receives access confirmation.
-2. The client submits a project request.
-3. CSDMS sends a notification to the Project Manager through the Notification Service.
-4. The Project Manager reviews the request and returns an approval or rejection decision.
-5. The UML `alt` fragment separates the two outcomes:
+| Participant | Role in the workflow |
+|---|---|
+| Client | Logs in and submits a project request with its details |
+| CSDMS system | Receives the request and coordinates the workflow |
+| Project Manager (PM) | Reviews the request and approves or rejects it |
+| Notification Service | Delivers notifications to the PM and the client |
+
+### How it works, step by step
+
+1. **The client logs in.** The system confirms access.
+2. **The client submits a project request** with its details.
+3. **CSDMS notifies the Project Manager** through the Notification Service, so the PM does not have to check for new requests manually.
+4. **The PM reviews the request** and returns a decision: approve or reject.
+5. **The system takes one of two paths:**
    - **Approved:** CSDMS creates a project record with the status **In Progress** and sends an approval notification to the client.
-   - **Rejected:** CSDMS sends a rejection notification to the client and does not create a project record.
+   - **Rejected:** CSDMS sends a rejection notification to the client and **creates no project record**.
 
-Modelling both branches makes the order of messages and the responsibilities of each participant explicit before implementation.
+The rejected path creates no record because a rejected request never becomes a project. Keeping the request and the project as separate things stops rejected requests from polluting active project data and reports.
 
-## My individual contributions
+### Sequence diagram
 
-The submitted assignment identifies the following sections as my individual work:
+```mermaid
+sequenceDiagram
+    actor C as Client
+    participant S as CSDMS System
+    actor PM as Project Manager
+    participant N as Notification Service
 
-### 1. Scrum methodology
+    C->>S: Log in
+    S-->>C: Access confirmed
+    C->>S: Submit project request (details)
+    S->>N: Notify Project Manager of new request
+    N-->>PM: New request notification
+    PM->>S: Review request and return decision
+    alt Approved
+        S->>S: Create project record (status: In Progress)
+        S->>N: Send approval notification
+        N-->>C: Request approved
+    else Rejected
+        S->>N: Send rejection notification
+        N-->>C: Request rejected
+        Note over S: No project record created
+    end
+```
 
-- Explained Scrum, its roles, and its core artefacts.
-- Justified why an iterative approach fits the CSDMS functional scope.
-- Applied Scrum activities to the five-month, ten-sprint plan.
-- Discussed how frequent reviews can surface workflow gaps and allow reporting requirements to be refined.
-
-### 2. Agile principles
-
-- **Self-organising teams:** explained how developers can select and organise tasks during Sprint Planning based on their strengths, supported by regular team communication.
-- **Regular reflection and adjustment (continuous improvement):** explained how sprint retrospectives can identify issues early and guide changes in the next sprint.
-
-### 3. UML sequence diagram
-
-- Modelled the Project Request & Approval workflow.
-- Included the Client, CSDMS system, Project Manager, and Notification Service.
-- Represented approval and rejection as alternative paths using a UML `alt` fragment.
-
-These are the contributions explicitly identified in the submitted coursework. The overall CSDMS scope and sprint plan are presented as team-project work; they should not be described as an application I independently built.
-
-## Design artefacts
-
-### Scrum Gantt chart
-
-The chart shows the five-month schedule, ten two-week sprints, their planned focus, and how the proposed modules fit across the timeline.
-
-![CyberNex CSDMS Scrum Gantt chart](assets/csdms_scrum_gantt.png)
-
-### Project Request & Approval sequence diagram
-
-The diagram shows the messages exchanged by the four participants and the approved/rejected alternatives.
+The `alt` fragment is UML's way of showing mutually exclusive paths: exactly one branch runs, depending on the PM's decision. A sequence diagram suits this workflow because the order of messages and the responsibility of each participant matter, and both are visible in one picture before any code is written.
 
 ![CSDMS Project Request and Approval sequence diagram](assets/csdms_project_request_approval_sequence.png)
 
-## What this project demonstrates
+## 5. My contributions
 
-- Translating a business scenario into a defined system scope and staged development plan.
-- Applying Scrum concepts to an incremental project schedule.
-- Explaining self-organising teams and continuous improvement in a project context.
-- Using a UML sequence diagram to communicate a multi-actor business process.
-- Modelling alternative business outcomes and notification behaviour.
+This was a team project. These sections of the submitted coursework were my individual work:
 
-## Scope and limitations
+| Contribution | What I did |
+|---|---|
+| **Scrum methodology** | Explained Scrum, its roles and artefacts. Justified why an iterative approach fits CSDMS. Applied Scrum activities to the ten-sprint plan. Discussed how frequent reviews surface workflow gaps and refine reporting requirements. |
+| **Agile principles** | Explained *self-organising teams* (developers choose tasks in Sprint Planning based on their strengths) and *regular reflection and adjustment* (retrospectives catch issues early and guide the next sprint). |
+| **UML sequence diagram** | Modelled the Project Request & Approval workflow, including the four participants and the approve/reject alternatives using an `alt` fragment. |
 
-The portfolio materials for this entry are the SDM coursework write-up, Scrum Gantt chart, and sequence diagram. They do not provide application source code, automated test results, a deployed URL, or evidence of a running CSDMS system. This entry is therefore accurately described as a **systems-development planning and design case study**, not a completed software product.
+The overall CSDMS scope and sprint plan are team work and are not presented as something I built alone.
 
-The workflow is a design model. Before implementation, details such as input validation, authorisation rules, request-status handling, notification failure handling, and audit requirements would need to be specified and tested.
-4. Why a sequence diagram is useful for the request-and-approval workflow.
-5. What the UML `alt` fragment represents and what happens in each branch.
-6. Why the rejected path does not create a project record in the documented design.
-7. Which deliverables were your individual contributions and which belong to the wider team project.
+## 6. What this project demonstrates
+
+- Translating a business scenario into a defined system scope and a staged delivery plan.
+- Applying Scrum to an incremental schedule and explaining Agile principles in a project context.
+- Modelling a multi-actor business process, including alternative outcomes and notification behaviour.
+- Understanding of approval flows, role-based access, status tracking and audit requirements, which are core parts of enterprise systems.
+
+## 7. Limitations
+
+The materials here are the coursework write-up, the Scrum Gantt chart and the sequence diagram. There is no application source code, no automated test results, no deployed URL and no running system. This is a design case study, not a finished product.
+
+The workflow is a design model. Before implementation, these would still need to be specified and tested:
+
+- Input validation for request details
+- Authorization rules (who can approve, who can view what)
+- Request status handling, such as resubmission or withdrawn requests
+- What happens if a notification fails to send
+- Audit logging of decisions
+
+## 8. Roadmap: from design to implementation
+
+- [ ] Add a state diagram for request and project statuses
+- [ ] Define the REST API for requests, approvals and projects
+- [ ] Implement the approval workflow as a small service (PostgreSQL, role-based access, status transitions)
+- [ ] Add a notification module with failure handling
+- [ ] Add an audit log of every approval decision
+- [ ] Write automated tests for the approve and reject paths and for role permissions
+
+## 9. Questions this project prepares me to answer
+
+1. What is Scrum, and why was it chosen for CSDMS?
+2. Who are the Scrum roles, and what are the backlog and increment?
+3. What do self-organising teams and continuous improvement mean in practice?
+4. Why is a sequence diagram useful for the request-and-approval workflow?
+5. What does the UML `alt` fragment represent, and what happens in each branch?
+6. Why does the rejected path not create a project record?
+7. Which deliverables were my individual work, and which belong to the wider team?
+
+---
+
+CSDMS is university coursework in systems analysis, Scrum planning and UML design.
